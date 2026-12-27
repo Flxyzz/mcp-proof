@@ -1,0 +1,26 @@
+name: tests
+# Every change reaches main through a pull request, so this covers them all.
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # The sandbox is built on AppContainer, which only Windows has.
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported version and a recent one.
+        python: ["3.11", "3.14"]
+    steps:
+      # Pinned to commits, because a tag can be moved to different code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest -v
