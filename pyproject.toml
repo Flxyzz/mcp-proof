@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-proof"
+description = "A security scanner for MCP servers that reports what it can prove."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+# Kept empty on purpose: every package added here is one more thing to trust.
+dependencies = []
+dynamic = ["version"]
+
+[project.scripts]
+mcp-proof = "mcp_proof.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "mcp_proof.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["mcp_proof*"]
+
+[tool.setuptools.package-data]
+mcp_proof = ["lessons/*.md"]
